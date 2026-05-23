@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Éclat Atelier — Reveal Your Beauty & Confidence</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:    '#FAF7F2',
+            blush:    '#F2E8E1',
+            rose:     '#D4A89A',
+            gold:     '#B8975A',
+            goldlt:   '#D4B483',
+            charcoal: '#3D3530',
+            taupe:    '#8C7B74',
+            ivory:    '#FFFDF9',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans:  ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Base ── */
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background-color: #FAF7F2; color: #3D3530; }
+
+    /* ── Promo banner marquee ── */
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Navbar scroll shadow ── */
+    #navbar.scrolled { box-shadow: 0 2px 24px rgba(61,53,48,.10); }
+
+    /* ── Hero overlay ── */
+    .hero-overlay { background: linear-gradient(120deg, rgba(250,247,242,.88) 38%, rgba(250,247,242,.30) 100%); }
+
+    /* ── Service card hover ── */
+    .service-card { transition: transform .35s ease, box-shadow .35s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(184,151,90,.15); }
+    .service-card img { transition: transform .5s ease; }
+    .service-card:hover img { transform: scale(1.07); }
+
+    /* ── Gallery hover ── */
+    .gallery-item { transition: transform .35s ease; overflow: hidden; }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-item img { transition: transform .5s ease; }
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* ── Testimonial card ── */
+    .testimonial-card { transition: transform .3s ease, box-shadow .3s ease; }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(184,151,90,.12); }
+
+    /* ── Gold button ── */
+    .btn-gold {
+      background: linear-gradient(135deg, #B8975A 0%, #D4B483 100%);
+      color: #fff;
+      letter-spacing: .06em;
+      transition: opacity .25s, transform .25s;
+    }
+    .btn-gold:hover { opacity: .88; transform: translateY(-1px); }
+
+    /* ── Outline button ── */
+    .btn-outline {
+      border: 1.5px solid #B8975A;
+      color: #B8975A;
+      letter-spacing: .06em;
+      transition: background .25s, color .25s, transform .25s;
+    }
+    .btn-outline:hover { background: #B8975A; color: #fff; transform: translateY(-1px); }
+
+    /* ── WhatsApp float ── */
+    #wa-btn { animation: pulse-wa 2.4s infinite; }
+    @keyframes pulse-wa {
+      0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
+      60%      { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
+    }
+
+    /* ── Hamburger lines ── */
+    .ham span { display: block; width: 22px; height: 2px; background: #3D3530; transition: all .3s; }
+    .ham.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .ham.open span:nth-child(2) { opacity: 0; }
+    .ham.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ── Form focus ── */
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #B8975A !important; box-shadow: 0 0 0 3px rgba(184,151,90,.15); }
+
+    /* ── Stats counter ── */
+    .stat-num { font-family: 'Playfair Display', serif; }
+
+    /* ── Decorative line ── */
+    .deco-line { height: 1px; background: linear-gradient(90deg, transparent, #B8975A, transparent); }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ═══════════════════════════════════════════════
+     PROMO BANNER
+════════════════════════════════════════════════ -->
+<div id="promo-banner" class="bg-gold text-white text-xs font-sans font-medium py-2 overflow-hidden relative">
+  <div class="marquee-track">
+    <span class="px-8">✦ GET 20% OFF YOUR FIRST BALAYAGE SERVICE</span>
+    <span class="px-8">✦ GET 20% OFF YOUR FIRST RELAXING SESSION</span>
+    <span class="px-8">✦ GET 20% OFF YOUR FIRST HAIR TREATMENT</span>
+    <span class="px-8">✦ BOOK ONLINE — SAME-DAY APPOINTMENTS AVAILABLE</span>
+    <span class="px-8">✦ GET 20% OFF YOUR FIRST BALAYAGE SERVICE</span>
+    <span class="px-8">✦ GET 20% OFF YOUR FIRST RELAXING SESSION</span>
+    <span class="px-8">✦ GET 20% OFF YOUR FIRST HAIR TREATMENT</span>
+    <span class="px-8">✦ BOOK ONLINE — SAME-DAY APPOINTMENTS AVAILABLE</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     STICKY NAVBAR
+════════════════════════════════════════════════ -->
+<nav id="navbar" class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-sm transition-shadow duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a href="#hero" class="font-serif text-xl text-charcoal tracking-wide">Éclat <span class="text-gold">Atelier</span></a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex gap-8 text-xs font-sans font-medium tracking-widest uppercase text-taupe">
+      <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+      <li><a href="#gallery"  class="hover:text-gold transition-colors">Gallery</a></li>
+      <li><a href="#about"    class="hover:text-gold transition-colors">About</a></li>
+      <li><a href="#reviews"  class="hover:text-gold transition-colors">Reviews</a></li>
+      <li><a href="#contact"  class="hover:text-gold transition-colors">Contact</a></li>
+    </ul>
+
+    <!-- Book CTA -->
+    <a href="#booking" class="hidden md:inline-block btn-gold text-xs font-sans font-semibold tracking-widest uppercase px-6 py-2.5 rounded-full">
+      Book Now
+    </a>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="ham md:hidden flex flex-col gap-1.5 z-50" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-blush px-6 py-6">
+    <ul class="flex flex-col gap-5 text-sm font-sans font-medium tracking-widest uppercase text-taupe">
+      <li><a href="#services" class="hover:text-gold transition-colors mobile-link">Services</a></li>
+      <li><a href="#gallery"  class="hover:text-gold transition-colors mobile-link">Gallery</a></li>
+      <li><a href="#about"    class="hover:text-gold transition-colors mobile-link">About</a></li>
+      <li><a href="#reviews"  class="hover:text-gold transition-colors mobile-link">Reviews</a></li>
+      <li><a href="#contact"  class="hover:text-gold transition-colors mobile-link">Contact</a></li>
+    </ul>
+    <a href="#booking" class="btn-gold inline-block mt-6 text-xs font-sans font-semibold tracking-widest uppercase px-6 py-3 rounded-full mobile-link">
+      Book Now
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-[88vh] flex items-center overflow-hidden">
+  <!-- Background image -->
+  <img
+    src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80"
+    alt="Luxury salon interior"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+  />
+  <!-- Gradient overlay -->
+  <div class="hero-overlay absolute inset-0"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-20">
+    <p class="text-gold text-xs font-sans font-semibold tracking-[.25em] uppercase mb-4 reveal">Your Beauty Sanctuary</p>
+    <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-charcoal leading-tight max-w-xl reveal" style="transition-delay:.1s">
+      Reveal Your<br/>
+      <em class="text-gold not-italic">Beauty</em> &amp;<br/>
+      Confidence
+    </h1>
+    <p class="mt-6 text-taupe text-sm font-sans leading-relaxed max-w-sm reveal" style="transition-delay:.2s">
+      Experience premium beauty treatments tailored to your unique needs. Where artistry meets indulgence for your most radiant self.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-4 reveal" style="transition-delay:.3s">
+      <a href="#booking" class="btn-gold font-sans text-xs font-semibold tracking-widest uppercase px-8 py-3.5 rounded-full">
+        Book Appointment
+      </a>
+      <a href="#gallery" class="btn-outline font-sans text-xs font-semibold tracking-widest uppercase px-8 py-3.5 rounded-full">
+        View Services
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <a href="#services" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-taupe text-[10px] font-sans tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity">
+    <span>Scroll</span>
+    <i class="fa-solid fa-chevron-down text-gold animate-bounce text-xs"></i>
+  </a>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES SECTION
+════════════════════════════════════════════════ -->
+<section id="services" class="bg-cream py-24 px-6 lg:px-10">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Heading -->
+    <div class="text-center mb-14 reveal">
+      <p class="text-gold text-xs font-sans font-semibold tracking-[.25em] uppercase mb-3">What We Offer</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal">Our Services</h2>
+      <div class="deco-line w-24 mx-auto mt-5"></div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-7">
+
+      <!-- Hair Color -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Hair Color" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Hair Color</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Dimensional shading, delicate color-blocking creations lasting for weeks.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Hair Treatment -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal" style="transition-delay:.05s">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&q=80" alt="Hair Treatment" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Hair Treatment</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Nourishing masks for deep hydration, strength, and effortless shine.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Balayage -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal" style="transition-delay:.10s">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Balayage" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Balayage</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Hand-painting highlights to achieve sun-kissed, natural-looking hair.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Highlights -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal" style="transition-delay:.15s">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Highlights" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Highlights</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Precision highlights and foil techniques to elevate your natural colour.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Nail Gel -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal" style="transition-delay:.20s">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nail Gel" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Nail Gel</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Chip-resistant, high-gloss gel options that last up to four weeks.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Nail Extension -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal" style="transition-delay:.25s">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nail Extension" class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Nail Extension</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Luxury nail length and strength for effortless everyday elegance.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Eyelash Extension -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal" style="transition-delay:.30s">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&q=80" alt="Eyelash Extension" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Eyelash Extension</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Meticulous lash setting for outstanding length and effortless flutter.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Laser Hair Removal -->
+      <div class="service-card bg-ivory rounded-2xl overflow-hidden shadow-sm reveal" style="transition-delay:.35s">
+        <div class="overflow-hidden h-44">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Laser Hair Removal" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-serif text-base text-charcoal mb-1">Laser Hair Removal</h3>
+          <p class="text-taupe text-xs font-sans leading-relaxed mb-4">Advanced technology for silky smooth, lasting hair-free results.</p>
+          <a href="#booking" class="btn-outline text-[10px] font-sans font-semibold tracking-widest uppercase px-4 py-2 rounded-full block text-center">Book Now</a>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT SECTION
+════════════════════════════════════════════════ -->
+<section id="about" class="bg-blush py-24 px-6 lg:px-10">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Text -->
+    <div class="reveal">
+      <p class="text-gold text-xs font-sans font-semibold tracking-[.25em] uppercase mb-4">Our Philosophy</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal leading-snug mb-6">
+        Elegance in<br/><em class="text-gold not-italic">Every Detail</em>
+      </h2>
+      <p class="text-taupe text-sm font-sans leading-relaxed mb-4">
+        At Éclat Atelier, we believe beauty is an artful ritual. Inspired by the inimitable excellence of high-end Parisian and Japanese ateliers, we provide a sanctuary where professionalism meets refined elegance.
+      </p>
+      <p class="text-taupe text-sm font-sans leading-relaxed mb-8">
+        Our team of master stylists passionately delivers the finest premium solutions to your personal style and skill — dedicated to ensuring that every client experiences the care they deserve. Every moment here is an invitation to feel and look your style.
+      </p>
+
+      <!-- Stats -->
+      <div class="flex gap-12">
+        <div>
+          <p class="stat-num text-4xl text-charcoal font-bold">3.5<span class="text-gold text-2xl">+</span></p>
+          <p class="text-taupe text-xs font-sans mt-1 tracking-wide uppercase">Senior Stylists</p>
+        </div>
+        <div class="border-l border-rose pl-12">
+          <p class="stat-num text-4xl text-charcoal font-bold">5000<span class="text-gold text-2xl">+</span></p>
+          <p class="text-taupe text-xs font-sans mt-1 tracking-wide uppercase">Happy Clients</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image collage -->
+    <div class="grid grid-cols-2 gap-4 reveal" style="transition-delay:.15s">
+      <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=80" alt="Salon detail"
+           class="rounded-2xl w-full h-56 object-cover shadow-md col-span-2" />
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Styling"
+           class="rounded-2xl w-full h-40 object-cover shadow-md" />
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Salon ambiance"
+           class="rounded-2xl w-full h-40 object-cover shadow-md" />
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BEFORE & AFTER GALLERY (Transformations)
+════════════════════════════════════════════════ -->
+<section id="gallery" class="bg-cream py-24 px-6 lg:px-10">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <p class="text-gold text-xs font-sans font-semibold tracking-[.25em] uppercase mb-3">Our Work</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal">Transformations</h2>
+      <p class="text-taupe text-sm font-sans mt-3">Witness the Éclat Atelier signature touch</p>
+      <div class="deco-line w-24 mx-auto mt-5"></div>
+    </div>
+
+    <!-- Gallery grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="gallery-item rounded-2xl overflow-hidden h-60 md:h-72 reveal">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=700&q=80" alt="Hair transformation 1" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden h-60 md:h-72 reveal" style="transition-delay:.08s">
+        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=80" alt="Hair transformation 2" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden h-60 md:h-72 reveal" style="transition-delay:.16s">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=80" alt="Nail transformation" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden h-60 md:h-72 reveal" style="transition-delay:.08s">
+        <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=700&q=80" alt="Lash transformation" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden h-60 md:h-72 reveal" style="transition-delay:.16s">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700&q=80" alt="Colour transformation" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden h-60 md:h-72 reveal" style="transition-delay:.24s">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=80" alt="Styling transformation" class="w-full h-full object-cover" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIALS (Client Love)
+════════════════════════════════════════════════ -->
+<section id="reviews" class="bg-blush py-24 px-6 lg:px-10">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <p class="text-gold text-xs font-sans font-semibold tracking-[.25em] uppercase mb-3">Kind Words</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal">Client Love</h2>
+      <div class="deco-line w-24 mx-auto mt-5"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card bg-ivory rounded-2xl p-7 shadow-sm reveal">
+        <div class="flex text-gold text-sm gap-0.5 mb-4">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-taupe text-sm font-sans leading-relaxed italic mb-6">
+          "I've never felt so confident walking out of a salon. My balayage is absolutely breathtaking — exactly what I had in mind. The team listened to every detail and delivered perfection."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-rose flex items-center justify-center text-white font-serif font-bold text-sm">S</div>
+          <div>
+            <p class="text-charcoal text-sm font-sans font-semibold">Sophia Reyes</p>
+            <p class="text-taupe text-xs font-sans">Regular Client</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card bg-ivory rounded-2xl p-7 shadow-sm reveal" style="transition-delay:.1s">
+        <div class="flex text-gold text-sm gap-0.5 mb-4">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+        </div>
+        <p class="text-taupe text-sm font-sans leading-relaxed italic mb-6">
+          "Éclat Atelier is my go-to for all beauty needs. Their attention to detail is second to none. The atmosphere is so relaxing and the results always exceed my expectations."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-goldlt flex items-center justify-center text-white font-serif font-bold text-sm">G</div>
+          <div>
+            <p class="text-charcoal text-sm font-sans font-semibold">Gabriella Chen</p>
+            <p class="text-taupe text-xs font-sans">Loyal Member</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card bg-ivory rounded-2xl p-7 shadow-sm reveal" style="transition-delay:.2s">
+        <div class="flex text-gold text-sm gap-0.5 mb-4">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-taupe text-sm font-sans leading-relaxed italic mb-6">
+          "Finally found a salon that understands premium beauty. The personalised treatment made me feel radiant and I get compliments daily. Highly recommend the eyelash extensions!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-taupe flex items-center justify-center text-white font-serif font-bold text-sm">A</div>
+          <div>
+            <p class="text-charcoal text-sm font-sans font-semibold">Alicia Mendez</p>
+            <p class="text-taupe text-xs font-sans">New Client</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BOOKING FORM (Your Ritual Starts Here)
+════════════════════════════════════════════════ -->
+<section id="booking" class="bg-cream py-24 px-6 lg:px-10">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
+
+    <!-- Left — CTA copy -->
+    <div class="reveal">
+      <p class="text-gold text-xs font-sans font-semibold tracking-[.25em] uppercase mb-4">Reserve Your Spot</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal leading-snug mb-6">
+        Your Ritual<br/><em class="text-gold not-italic">Starts Here</em>
+      </h2>
+      <p class="text-taupe text-sm font-sans leading-relaxed mb-8">
+        Ready to experience the Éclat difference? Book your session online and let our master stylists craft a bespoke treatment designed just for you.
+      </p>
+      <!-- Contact details -->
+      <div class="flex flex-col gap-4">
+        <a href="tel:+1234567890" class="flex items-center gap-3 text-taupe text-sm font-sans hover:text-gold transition-colors">
+          <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center"><i class="fa-solid fa-phone text-gold text-xs"></i></div>
+          <span>+1 (234) 567-890</span>
+        </a>
+        <a href="mailto:hello@eclatelier.com" class="flex items-center gap-3 text-taupe text-sm font-sans hover:text-gold transition-colors">
+          <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center"><i class="fa-solid fa-envelope text-gold text-xs"></i></div>
+          <span>hello@eclatelier.com</span>
+        </a>
+        <div class="flex items-center gap-3 text-taupe text-sm font-sans">
+          <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center"><i class="fa-solid fa-location-dot text-gold text-xs"></i></div>
+          <span>123 Éclat Way, Boutique District, EC 89012</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — Form -->
+    <div class="bg-ivory rounded-3xl p-8 md:p-10 shadow-sm reveal" style="transition-delay:.15s">
+      <form id="booking-form" novalidate class="flex flex-col gap-5">
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-charcoal text-xs font-sans font-semibold tracking-widest uppercase">Full Name</label>
+            <input id="f-name" type="text" placeholder="Your full name"
+                   class="border border-blush rounded-xl px-4 py-3 text-sm font-sans bg-cream text-charcoal transition-all" />
+            <span class="err-msg hidden text-rose text-xs font-sans"></span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-charcoal text-xs font-sans font-semibold tracking-widest uppercase">Phone Number</label>
+            <input id="f-phone" type="tel" placeholder="+1 (000) 000-0000"
+                   class="border border-blush rounded-xl px-4 py-3 text-sm font-sans bg-cream text-charcoal transition-all" />
+            <span class="err-msg hidden text-rose text-xs font-sans"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-charcoal text-xs font-sans font-semibold tracking-widest uppercase">Email Address</label>
+          <input id="f-email" type="email" placeholder="your@email.com"
+                 class="border border-blush rounded-xl px-4 py-3 text-sm font-sans bg-cream text-charcoal transition-all" />
+          <span class="err-msg hidden text-rose text-xs font-sans"></span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-charcoal text-xs font-sans font-semibold tracking-widest uppercase">Service</label>
+          <select id="f-service" class="border border-blush rounded-xl px-4 py-3 text-sm font-sans bg-cream text-charcoal transition-all appearance-none">
+            <option value="">Select a service</option>
+            <option>Hair Color</option>
+            <option>Hair Treatment</option>
+            <option>Balayage</option>
+            <option>Highlights</option>
+            <option>Nail Gel</option>
+            <option>Nail Extension</option>
+            <option>Eyelash Extension</option>
+            <option>Laser Hair Removal</option>
+          </select>
+          <span class="err-msg hidden text-rose text-xs font-sans"></span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-charcoal text-xs font-sans font-semibold tracking-widest uppercase">Preferred Date</label>
+            <input id="f-date" type="date"
+                   class="border border-blush rounded-xl px-4 py-3 text-sm font-sans bg-cream text-charcoal transition-all" />
+            <span class="err-msg hidden text-rose text-xs font-sans"></span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-charcoal text-xs font-sans font-semibold tracking-widest uppercase">Preferred Time</label>
+            <select id="f-time" class="border border-blush rounded-xl px-4 py-3 text-sm font-sans bg-cream text-charcoal transition-all appearance-none">
+              <option value="">Select time</option>
+              <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+              <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+              <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+            </select>
+            <span class="err-msg hidden text-rose text-xs font-sans"></span>
+          </div>
+        </div>
+
+        <div id="form-success" class="hidden bg-green-50 border border-green-200 text-green-700 text-sm font-sans rounded-xl px-5 py-4">
+          ✓ Your appointment request has been sent! We'll confirm within 24 hours.
+        </div>
+
+        <button type="submit" class="btn-gold font-sans text-xs font-semibold tracking-widest uppercase py-4 rounded-full mt-1 w-full">
+          Confirm My Booking
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT / FOOTER
+════════════════════════════════════════════════ -->
+<footer id="contact" class="bg-charcoal text-ivory py-16 px-6 lg:px-10">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Top grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <p class="font-serif text-2xl text-gold mb-4">Éclat Atelier</p>
+        <p class="text-taupe text-xs font-sans leading-relaxed mb-5">
+          Elevating beauty through refined techniques and an unwavering commitment to excellence. Your sanctuary awaits.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-taupe hover:bg-gold hover:text-white transition-all text-xs"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"  class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-taupe hover:bg-gold hover:text-white transition-all text-xs"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="TikTok"    class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-taupe hover:bg-gold hover:text-white transition-all text-xs"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="Pinterest" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-taupe hover:bg-gold hover:text-white transition-all text-xs"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <p class="text-ivory text-xs font-sans font-semibold tracking-widest uppercase mb-5">Services</p>
+        <ul class="flex flex-col gap-2.5 text-taupe text-xs font-sans">
+          <li><a href="#services" class="hover:text-gold transition-colors">Hair Color</a></li>
+          <li><a href="#services" class="hover:text-gold transition-colors">Hair Treatment</a></li>
+          <li><a href="#services" class="hover:text-gold transition-colors">Balayage</a></li>
+          <li><a href="#services" class="hover:text-gold transition-colors">Highlights</a></li>
+          <li><a href="#services" class="hover:text-gold transition-colors">Nail Gel &amp; Extensions</a></li>
+          <li><a href="#services" class="hover:text-gold transition-colors">Eyelash Extensions</a></li>
+          <li><a href="#services" class="hover:text-gold transition-colors">Laser Hair Removal</a></li>
+        </ul>
+      </div>
+
+      <!-- Hours -->
+      <div>
+        <p class="text-ivory text-xs font-sans font-semibold tracking-widest uppercase mb-5">Hours</p>
+        <ul class="flex flex-col gap-2.5 text-taupe text-xs font-sans">
+          <li class="flex justify-between gap-4"><span>Mon – Fri</span><span class="text-ivory">9am – 7pm</span></li>
+          <li class="flex justify-between gap-4"><span>Saturday</span><span class="text-ivory">10am – 6pm</span></li>
+          <li class="flex justify-between gap-4"><span>Sunday</span><span class="text-rose">Closed</span></li>
+        </ul>
+      </div>
+
+      <!-- Address -->
+      <div>
+        <p class="text-ivory text-xs font-sans font-semibold tracking-widest uppercase mb-5">Find Us</p>
+        <p class="text-taupe text-xs font-sans leading-relaxed mb-4">123 Éclat Way<br/>Boutique District, EC 89012</p>
+        <a href="tel:+1234567890" class="block text-taupe text-xs font-sans hover:text-gold transition-colors mb-2">+1 (234) 567-890</a>
+        <a href="mailto:hello@eclatelier.com" class="block text-taupe text-xs font-sans hover:text-gold transition-colors">hello@eclatelier.com</a>
+      </div>
+
+    </div><!-- /top grid -->
+
+    <div class="deco-line opacity-20 mb-6"></div>
+
+    <p class="text-taupe text-xs font-sans text-center">
+      © 2025 Éclat Atelier. All rights reserved. Crafted with <span class="text-rose">♥</span> for beauty lovers.
+    </p>
+
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     FLOATING WHATSAPP BUTTON
+════════════════════════════════════════════════ -->
+<a id="wa-btn" href="https://wa.me/1234567890" target="_blank" rel="noopener"
+   aria-label="Chat on WhatsApp"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center text-white text-2xl shadow-lg hover:scale-110 transition-transform">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Script -->
+<script src="script.js"></script>
+</body>
+</html>
